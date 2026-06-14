@@ -1,0 +1,18 @@
+Event RSVP Manager - Submission Links
+Project: Software Engineering (DLMCSPSE01)
+Author: Jayadev Rengar - Matriculation ID 42309475
+
+GitHub repository (public):
+https://github.com/<your-username>/<your-repo-name>
+
+Live web application (cloud-hosted front end):
+https://<your-frontend-url>
+
+Backend API base URL:
+https://<your-backend-url>
+
+Login credentials: none required (the application has no authentication).
+
+NOTE: Replace the three placeholder URLs above with your real links once you
+have (1) pushed this code to a public GitHub repo and (2) deployed the
+front end and backend to a cloud host. See README.md for deployment steps.

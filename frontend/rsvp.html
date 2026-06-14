@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RSVP Form – RSVP Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">RSVP Manager</div>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="rsvp.html" class="active">RSVP</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <header class="dark">
+    <h1>RSVP to the Event</h1>
+    <p>Let us know if you're attending</p>
+  </header>
+
+  <div class="main-container">
+    <div class="card-panel">
+      <h2>Guest RSVP Form</h2>
+      <form id="rsvpForm">
+        <label for="guestName">Your Name</label>
+        <input type="text" id="guestName" maxlength="80" required />
+
+        <label for="attendance">Will you attend?</label>
+        <select id="attendance" required>
+          <option value="">Select one</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+          <option value="Maybe">Maybe</option>
+        </select>
+
+        <label for="message">Message (optional)</label>
+        <textarea id="message" rows="3" maxlength="500"
+                  placeholder="Any notes or requests?"></textarea>
+
+        <button type="submit">Submit RSVP</button>
+      </form>
+    </div>
+
+    <div class="card-panel">
+      <h2>Guest Responses</h2>
+      <div class="stats-bar" id="statsBar"></div>
+      <ul class="guest-list" id="guestList"></ul>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 RSVP Manager. All rights reserved.
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    const form = document.getElementById("rsvpForm");
+    const guestList = document.getElementById("guestList");
+    const statsBar = document.getElementById("statsBar");
+    const API_BASE = window.RSVP_CONFIG.API_BASE;
+
+    // Escape user-supplied text before inserting it into the DOM (prevents XSS).
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Render the running attendance summary.
+    function renderStats(data) {
+      const counts = { Yes: 0, No: 0, Maybe: 0 };
+      data.forEach(e => { if (counts[e.attending] !== undefined) counts[e.attending]++; });
+      statsBar.innerHTML =
+        `<span>Total: ${data.length}</span>` +
+        `<span style="color:#2a9d8f">Yes: ${counts.Yes}</span>` +
+        `<span style="color:#e9a000">Maybe: ${counts.Maybe}</span>` +
+        `<span style="color:#e63946">No: ${counts.No}</span>`;
+    }
+
+    // Load the guest list from the backend and render it with status badges.
+    async function loadGuestList() {
+      try {
+        const res = await fetch(`${API_BASE}/guests`);
+        const data = await res.json();
+        guestList.innerHTML = "";
+        if (data.length === 0) {
+          guestList.innerHTML = "<li>No responses yet. Be the first!</li>";
+        }
+        data.forEach(entry => {
+          const li = document.createElement("li");
+          const safeName = escapeHtml(entry.name);
+          const status = ["Yes", "No", "Maybe"].includes(entry.attending) ? entry.attending : "Maybe";
+          let html = `<strong>${safeName}</strong><span class="badge ${status}">${status}</span>`;
+          if (entry.message) {
+            html += `<span class="guest-msg">"${escapeHtml(entry.message)}"</span>`;
+          }
+          li.innerHTML = html;
+          guestList.appendChild(li);
+        });
+        renderStats(data);
+      } catch (err) {
+        console.error("Failed to load guests:", err);
+        guestList.innerHTML = "<li>Error loading guest list. Is the backend running?</li>";
+      }
+    }
+
+    loadGuestList();
+
+    // Submit a new RSVP to the backend.
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const attending = document.getElementById("attendance").value;
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !attending) {
+        alert("Please fill in your name and attendance status.");
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/rsvp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, attending, message }),
+        });
+        if (res.ok) {
+          alert("RSVP submitted successfully!");
+          form.reset();
+          loadGuestList();
+        } else {
+          const err = await res.json().catch(() => ({}));
+          alert(err.error || "Failed to submit RSVP. Please try again.");
+        }
+      } catch (err) {
+        alert("Error connecting to server.");
+        console.error(err);
+      }
+    });
+  </script>
+
+</body>
+</html>

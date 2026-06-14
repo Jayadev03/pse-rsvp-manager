@@ -1,0 +1,30 @@
+# ============================================================
+# Event RSVP Manager - docker-compose configuration
+# Brings up the backend API and the static front end together.
+#
+#   docker compose up --build
+#
+# Front end:  http://localhost:8080
+# Backend:    http://localhost:5000
+# ============================================================
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    container_name: rsvp-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      # Persist the RSVP data on the host so it survives container restarts.
+      - ./backend/rsvps.json:/app/rsvps.json
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: rsvp-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Priya Sharma",
+    "attending": "Yes",
+    "message": "Looking forward to it! I'll bring a dessert to share.",
+    "timestamp": "2025-11-02T14:22:10+00:00"
+  },
+  {
+    "name": "Marcus Bennett",
+    "attending": "Yes",
+    "message": "Count me in. Can I bring my partner as well?",
+    "timestamp": "2025-11-02T16:05:44+00:00"
+  },
+  {
+    "name": "Lena Hoffmann",
+    "attending": "No",
+    "message": "So sorry, I'll be travelling that weekend. Have a wonderful time!",
+    "timestamp": "2025-11-03T09:13:27+00:00"
+  },
+  {
+    "name": "Daniel O'Connor",
+    "attending": "Maybe",
+    "message": "Depends on a work deadline - I'll confirm by Friday.",
+    "timestamp": "2025-11-03T11:48:02+00:00"
+  },
+  {
+    "name": "Aisha Khan",
+    "attending": "Yes",
+    "message": "Wouldn't miss it. Is there parking near the venue?",
+    "timestamp": "2025-11-04T08:30:15+00:00"
+  },
+  {
+    "name": "Tomasz Nowak",
+    "attending": "Yes",
+    "message": "",
+    "timestamp": "2025-11-04T19:57:33+00:00"
+  },
+  {
+    "name": "Sofia Rossi",
+    "attending": "Maybe",
+    "message": "Trying to rearrange a prior commitment.",
+    "timestamp": "2025-11-05T13:11:09+00:00"
+  },
+  {
+    "name": "James Whitfield",
+    "attending": "No",
+    "message": "Away on business, but thank you for the invite.",
+    "timestamp": "2025-11-05T15:42:51+00:00"
+  }
+]

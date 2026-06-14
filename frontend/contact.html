@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact – RSVP Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">RSVP Manager</div>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="rsvp.html">RSVP</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Contact Us</h1>
+    <p>We're here to help — send us a message or question</p>
+  </header>
+
+  <section class="main-container">
+    <div class="card-panel">
+      <h2>Send a Message</h2>
+      <form id="contactForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required>
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" required>
+
+        <label for="cmessage">Your Message</label>
+        <textarea id="cmessage" rows="5" required></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+    <div class="card-panel">
+      <h2>Contact Details</h2>
+      <p>123 Event Lane, Planner City, EX 40404</p>
+      <p>+1 (555) 123-4567</p>
+      <p>support@rsvpmanager.com</p>
+      <p>Mon – Fri: 9:00 AM – 5:00 PM</p>
+      <p style="margin-top:1rem;font-size:0.85rem;color:#888;">
+        Note: this contact form is a front-end demo and is intentionally out of
+        scope for the backend in this project (see technical debt list).
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 RSVP Manager. All rights reserved.
+  </footer>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("Thank you for your message! We'll get back to you shortly.");
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
