@@ -4,5 +4,5 @@
 window.RSVP_CONFIG = {
   // Local:  "http://127.0.0.1:5000"
   // Cloud:  "https://your-backend-name.onrender.com"
-  API_BASE: "http://127.0.0.1:5000"
+  API_BASE: "https://pse-rsvp-manager.onrender.com"
 };
